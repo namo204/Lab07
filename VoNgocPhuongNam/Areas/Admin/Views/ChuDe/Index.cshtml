@@ -1,0 +1,30 @@
+﻿@model IEnumerable<VoNgocPhuongNam.Models.CHUDE>
+@{
+    ViewBag.Title = "Quản lý Chủ đề";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2 class="text-primary text-center mt-3">📚 QUẢN LÝ CHỦ ĐỀ</h2>
+
+<p class="text-end mb-3">
+    @Html.ActionLink("➕ Thêm chủ đề", "Create", null, new { @class = "btn btn-success" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Mã chủ đề</th>
+        <th>Tên chủ đề</th>
+        <th class="text-center">Thao tác</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MaCD</td>
+            <td>@item.TenChuDe</td>
+            <td class="text-center">
+                @Html.ActionLink("✏️ Sửa", "Edit", new { id = item.MaCD }, new { @class = "btn btn-warning btn-sm" }) |
+                @Html.ActionLink("🗑 Xóa", "Delete", new { id = item.MaCD }, new { @class = "btn btn-danger btn-sm" })
+            </td>
+        </tr>
+    }
+</table>
